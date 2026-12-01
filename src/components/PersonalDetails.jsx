@@ -1,12 +1,15 @@
-export default function PersonalDetails({name, email, phoneNumber, address}) {
+export default function PersonalDetails({data}) {
+    if(!data) {
+        return <></>
+    }
     return (
         <>
-            <h1>{name}</h1>
+            <h1>{data.name}</h1>
 
             <address>
-                <a href={`mailto:${email}`}>{email}</a>
-                <a href={`tel:${phoneNumber}`}>{phoneNumber}</a>
-                <span>{address}</span>
+                <a href={`mailto:${data.email}`}>{data.email}</a>
+                <a href={`tel:${data.phoneNumber}`}>{data.phoneNumber}</a>
+                <span>{data.address}</span>
             </address>
         </>
     )
