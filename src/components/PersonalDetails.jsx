@@ -1,4 +1,4 @@
-export default function UserContactInfo({name, email, phoneNumber, address}) {
+export default function PersonalDetails({name, email, phoneNumber, address}) {
     return (
         <>
             <h1>{name}</h1>
