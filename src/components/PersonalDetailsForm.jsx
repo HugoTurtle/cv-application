@@ -5,14 +5,25 @@ export default function PersonalDetailsForm({ onFormSubmit }) {
     const [email, setEmail] = useState('');
     const [phoneNumber, setPhoneNumber] = useState('');
     const [address, setAddress] = useState('');
+    const [previousData, setPreviousData] = useState('');
     
     const handleSubmit = (e) => {
         e.preventDefault();
         onFormSubmit({name, email, phoneNumber, address});
+        setPreviousData({name, email, phoneNumber, address})
         setName('');
         setEmail('');
         setPhoneNumber('');
         setAddress('');
+    }
+    const handleEdit = (e) => {
+        e.preventDefault();
+        if(previousData) {
+            setName(previousData.name);
+            setEmail(previousData.email);
+            setPhoneNumber(previousData.phoneNumber);
+            setAddress(previousData.address);
+        }
     }
 
     return(
@@ -37,6 +48,7 @@ export default function PersonalDetailsForm({ onFormSubmit }) {
                 <input id="address" value={address} type="text" onChange={(e) => setAddress(e.target.value)}></input>
             </div>
 
+            <button type="button" onClick={handleEdit}>Edit</button>
             <button type="submit">Save</button>
         </form>
         </>
